@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>象棋</title>
+    <link rel="stylesheet" href="styles.css?v=20260429-13" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="table">
+        <div class="topbar">
+          <div>
+            <h1>象棋</h1>
+            <p id="status">紅方先行</p>
+            <p class="version">版本 2026.04.29-14</p>
+          </div>
+          <div class="actions">
+            <button id="undoBtn" type="button" title="悔棋">悔棋</button>
+            <button id="restartBtn" type="button" title="重新開始">重開</button>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <div id="board" class="board" aria-label="象棋棋盤"></div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <div class="panel-block">
+          <h2>回合</h2>
+          <div id="turnBadge" class="turn red">紅方</div>
+        </div>
+        <div class="panel-block">
+          <h2>對戰</h2>
+          <div class="field">
+            <label for="modeSelect">模式</label>
+            <select id="modeSelect">
+              <option value="pvc">對電腦</option>
+              <option value="pvp">雙人</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="difficultySelect">難度</label>
+            <select id="difficultySelect">
+              <option value="easy">簡單</option>
+              <option value="normal" selected>普通</option>
+              <option value="hard">困難</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="playerSideSelect">玩家方</label>
+            <select id="playerSideSelect">
+              <option value="red" selected>紅方</option>
+              <option value="black">黑方</option>
+            </select>
+          </div>
+        </div>
+        <div class="panel-block">
+          <h2>被吃棋子</h2>
+          <div class="captures">
+            <div class="capture-row">
+              <span class="capture-label">紅方被吃</span>
+              <div id="redCaptured" class="captured"></div>
+            </div>
+            <div class="capture-row">
+              <span class="capture-label">黑方被吃</span>
+              <div id="blackCaptured" class="captured"></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-block">
+          <h2>棋譜</h2>
+          <ol id="moveList" class="move-list"></ol>
+        </div>
+      </aside>
+    </main>
+
+    <script src="app.js?v=20260429-14"></script>
+  </body>
+</html>
